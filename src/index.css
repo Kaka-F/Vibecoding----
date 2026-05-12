@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+/* 浅冷色渐变背景 + 平滑滚动 */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply min-h-screen antialiased text-slate-800;
+  background:
+    radial-gradient(1000px 520px at 8% -5%, rgb(224 242 254 / 0.95), transparent 55%),
+    radial-gradient(880px 480px at 92% 0%, rgb(219 234 254 / 0.75), transparent 50%),
+    radial-gradient(720px 420px at 50% 105%, rgb(207 250 254 / 0.65), transparent 55%),
+    linear-gradient(165deg, #f0f9ff 0%, #f8fafc 38%, #ecfeff 72%, #f1f5f9 100%);
+}
+
+/* 头像光环：用原生 CSS 动画驱动旋转，避免与 Framer 多属性动画冲突 */
+@keyframes portfolio-halo-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes portfolio-halo-spin-reverse {
+  to {
+    transform: rotate(-1turn);
+  }
+}
+
+@keyframes portfolio-halo-pulse {
+  0%,
+  100% {
+    opacity: 0.58;
+  }
+  50% {
+    opacity: 0.98;
+  }
+}
+
+.avatar-halo-outer {
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  background: conic-gradient(
+    from 0deg,
+    #f8fafc 0deg,
+    #0ea5e9 70deg,
+    #4f46e5 155deg,
+    #22d3ee 235deg,
+    #e0f2fe 310deg,
+    #f8fafc 360deg
+  );
+  animation:
+    portfolio-halo-spin 8s linear infinite,
+    portfolio-halo-pulse 3.2s ease-in-out infinite;
+}
+
+.avatar-halo-inner {
+  transform-origin: 50% 50%;
+  will-change: transform;
+  background: conic-gradient(
+    from 200deg,
+    #ecfeff 0deg,
+    #818cf8 110deg,
+    #06b6d4 220deg,
+    #ecfeff 360deg
+  );
+  animation: portfolio-halo-spin-reverse 11s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-halo-outer,
+  .avatar-halo-inner {
+    animation: none;
+    opacity: 0.75;
+  }
+}
